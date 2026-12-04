@@ -7,6 +7,11 @@ updates:
     groups:
       all:
         patterns: ['*']
+    # @astrojs/check only supports TypeScript 5/6 as a peer dependency, so a
+    # TS 7 bump breaks `npm ci`. Remove once @astrojs/check allows TS 7.
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
